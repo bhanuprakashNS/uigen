@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\(''''dependencies'''',{}\\).get\\(''''@ai-sdk/react'''',''''not found''''\\)\\); print\\(d.get\\(''''dependencies'''',{}\\).get\\(''''ai'''',''''not found''''\\)\\); print\\(d.get\\(''''dependencies'''',{}\\).get\\(''''@ai-sdk/anthropic'''',''''not found''''\\)\\)\")",
+      "Bash(python:*)",
+      "Bash(node:*)",
+      "Bash(grep -r \"toUIMessageStreamResponse\\\\|pipeStreamText\\\\|streamTextToUI\" D:/NSBP/uigen/node_modules/ai/dist --include=*.mjs -l)",
+      "Bash(npx tsc:*)",
+      "Bash(grep -l LanguageModelV2 D:/NSBP/uigen/node_modules/@ai-sdk/provider/dist/*.d.ts)",
+      "Bash(grep -rn \"LanguageModelV2\\\\|LanguageModelV3\\\\|supportedUrls\" D:/NSBP/uigen/node_modules/@ai-sdk/ --include=*.d.ts -l)",
+      "Bash(npm run:*)",
+      "Bash(npm show:*)",
+      "Bash(node -e \"console.log\\(require\\(''./node_modules/zod/package.json''\\).version\\)\")",
+      "Bash(npm install:*)",
+      "Bash(node -e \"console.log\\(require\\(''./node_modules/@ai-sdk/anthropic/package.json''\\).version\\)\")"
+    ]
+  }
+}
