@@ -1,13 +1,40 @@
 "use client";
 
+import React from "react";
 import type { UIMessage } from "ai";
 import { cn } from "@/lib/utils";
-import { User, Bot, Loader2 } from "lucide-react";
+import { User, Bot, Loader2, FileCode2, FolderCog, Wrench } from "lucide-react";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 
 interface MessageListProps {
   messages: UIMessage[];
   isLoading?: boolean;
+}
+
+const TOOL_LABELS: Record<string, { label: string; doneLabel: string; Icon: React.ElementType }> = {
+  str_replace_editor: { label: "Writing code…", doneLabel: "Code updated", Icon: FileCode2 },
+  file_manager:       { label: "Managing files…", doneLabel: "Files updated", Icon: FolderCog },
+};
+
+function ToolChip({ toolName, done }: { toolName: string; done: boolean }) {
+  const meta = TOOL_LABELS[toolName] ?? { label: `${toolName}…`, doneLabel: toolName, Icon: Wrench };
+  const { label, doneLabel, Icon } = meta;
+  return (
+    <div className="inline-flex items-center gap-2 mt-2 px-3 py-1.5 bg-neutral-50 rounded-lg text-xs border border-neutral-200">
+      <Icon className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" />
+      {done ? (
+        <>
+          <div className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
+          <span className="text-neutral-700 font-medium">{doneLabel}</span>
+        </>
+      ) : (
+        <>
+          <Loader2 className="w-3 h-3 animate-spin text-blue-600 flex-shrink-0" />
+          <span className="text-neutral-600">{label}</span>
+        </>
+      )}
+    </div>
+  );
 }
 
 export function MessageList({ messages, isLoading }: MessageListProps) {
@@ -74,19 +101,11 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                         );
                       case "dynamic-tool":
                         return (
-                          <div key={partIndex} className="inline-flex items-center gap-2 mt-2 px-3 py-1.5 bg-neutral-50 rounded-lg text-xs font-mono border border-neutral-200">
-                            {part.state === "output-available" ? (
-                              <>
-                                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                                <span className="text-neutral-700">{part.toolName}</span>
-                              </>
-                            ) : (
-                              <>
-                                <Loader2 className="w-3 h-3 animate-spin text-blue-600" />
-                                <span className="text-neutral-700">{part.toolName}</span>
-                              </>
-                            )}
-                          </div>
+                          <ToolChip
+                            key={partIndex}
+                            toolName={part.toolName}
+                            done={part.state === "output-available"}
+                          />
                         );
                       case "step-start":
                         return partIndex > 0 ? <hr key={partIndex} className="my-3 border-neutral-200" /> : null;
